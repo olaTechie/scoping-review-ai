@@ -1,0 +1,475 @@
+# =============================================================================
+# Scoping Review Configuration — AI in AMR Research
+# =============================================================================
+# This is the actual config used for the "Application of AI in Antimicrobial
+# Resistance Research" scoping review (Ja'afar, Shantikumar & Uthman, 2026).
+# It serves as a worked example for the scoping-review-ai plugin.
+# =============================================================================
+
+project:
+  title: "Application of Artificial Intelligence in Antimicrobial Resistance Research: A Scoping Review"
+  short_title: "AMR/AI Scoping Review"
+  authors:
+    - "Ja'afar IK"
+    - "Shantikumar S"
+    - "Uthman OA"
+  year: 2026
+  framework: "Arksey & O'Malley 2005"
+  reporting: "PRISMA-ScR"
+
+# -----------------------------------------------------------------------------
+# Scope & Eligibility
+# -----------------------------------------------------------------------------
+scope:
+  topic: "Application of artificial intelligence and machine learning in antimicrobial resistance research"
+  population: "Studies using AI/ML methods applied to bacterial/fungal AMR"
+  concept: >
+    Any AI/ML application in AMR — including resistance prediction, diagnosis,
+    treatment optimisation, drug discovery, surveillance, and laboratory automation
+  context: "Any clinical, laboratory, or computational setting worldwide"
+  inclusion_criteria:
+    - "Original research using AI/ML methods"
+    - "Focused on antimicrobial resistance (bacterial or fungal)"
+    - "Published in English"
+    - "Full-text available"
+  exclusion_criteria:
+    - id: 1
+      criterion: "Not original research"
+      examples: "reviews, editorials, commentaries, protocols, conference abstracts without full data"
+    - id: 2
+      criterion: "Not bacterial/fungal AMR"
+      examples: "viral resistance (HIV, SARS-CoV-2, influenza), cancer drug resistance, non-microbial"
+    - id: 3
+      criterion: "Synthetic data only"
+      examples: "no real-world patient, clinical, or surveillance data used"
+    - id: 4
+      criterion: "Wrong PDF or missing file"
+      examples: "PDF content does not match study record, or file absent from directory"
+  scope_clarifications: >
+    The review covers ANY application of AI/ML in AMR research, not limited to
+    resistance prediction alone. INCLUDE studies on: species identification,
+    treatment outcome prediction, dosing optimisation, AMP design, ARG annotation,
+    surveillance, laboratory automation. When in doubt, INCLUDE.
+
+# -----------------------------------------------------------------------------
+# Extraction Domains (10 Domains, 48 coded fields)
+# -----------------------------------------------------------------------------
+extraction:
+  n_domains: 10
+  domains:
+    # -------------------------------------------------------------------------
+    # Domain 1: Study Identification & Characteristics
+    # -------------------------------------------------------------------------
+    - id: 1
+      name: "Study Identification & Characteristics"
+      fields:
+        - key: study_id
+          label: "Study ID"
+          type: number
+          description: "Sequential study number from screening"
+        - key: first_author
+          label: "First Author"
+          type: text
+          description: "Surname of first author"
+        - key: year
+          label: "Publication Year"
+          type: number
+        - key: title
+          label: "Title"
+          type: text
+        - key: journal
+          label: "Journal"
+          type: text
+        - key: doi
+          label: "DOI"
+          type: text
+        - key: country
+          label: "Country"
+          type: text
+          description: "Primary country where study was conducted"
+        - key: countries_all
+          label: "All Countries"
+          type: array
+          description: "All countries involved (for multi-site studies)"
+        - key: who_region
+          label: "WHO Region"
+          type: enum
+          options: ["AFR", "AMR", "SEAR", "EUR", "EMR", "WPR"]
+          description: "Inferred from country"
+        - key: income
+          label: "Income Classification"
+          type: enum
+          options: ["HIC", "UMIC", "LMIC", "LIC"]
+          description: "World Bank income group, inferred from country"
+        - key: design
+          label: "Study Design"
+          type: text
+          description: "e.g., Retrospective, Prospective, Computational, Cross-sectional"
+        - key: setting
+          label: "Setting"
+          type: text
+          description: "e.g., Single hospital, Multi-site hospital, National laboratory"
+        - key: multicentre
+          label: "Multicentre"
+          type: boolean
+        - key: sample_size
+          label: "Sample Size"
+          type: number
+          description: "Total number of samples/isolates/patients"
+        - key: study_period_start
+          label: "Study Period Start"
+          type: number
+          description: "Year"
+        - key: study_period_end
+          label: "Study Period End"
+          type: number
+          description: "Year"
+        - key: funding_type
+          label: "Funding Type"
+          type: text
+          description: "e.g., Public, Private, Mixed, None reported"
+        - key: industry_involved
+          label: "Industry Involvement"
+          type: boolean
+
+    # -------------------------------------------------------------------------
+    # Domain 2: Population & Data Characteristics
+    # -------------------------------------------------------------------------
+    - id: 2
+      name: "Population & Data Characteristics"
+      fields:
+        - key: data_types
+          label: "Data Types"
+          type: array
+          description: "e.g., Genomic (WGS), Clinical EHR, MALDI-TOF, Imaging, Text/NLP"
+        - key: specimen_type
+          label: "Specimen Type"
+          type: text
+          description: "e.g., Blood, Urine, Sputum, Wound, Multiple"
+        - key: infection_type
+          label: "Infection Type"
+          type: text
+          description: "e.g., Bloodstream, Urinary tract, Respiratory, Surgical site"
+
+    # -------------------------------------------------------------------------
+    # Domain 3: AMR Outcomes
+    # -------------------------------------------------------------------------
+    - id: 3
+      name: "AMR Outcomes"
+      fields:
+        - key: pathogens
+          label: "Target Pathogen(s)"
+          type: array
+          description: "List of target organisms"
+        - key: pathogen_gram
+          label: "Gram Classification"
+          type: enum
+          options: ["Gram-positive", "Gram-negative", "Both", "Fungal"]
+        - key: drug_classes
+          label: "Drug Classes"
+          type: array
+          description: "e.g., Beta-lactams, Carbapenems, Fluoroquinolones"
+        - key: antibiotics
+          label: "Specific Antibiotics"
+          type: array
+          description: "Individual antibiotic names"
+        - key: resistance_type
+          label: "Resistance Type/Definition"
+          type: text
+          description: "e.g., Binary R/S, MIC, Gene presence, MDR, MRSA"
+
+    # -------------------------------------------------------------------------
+    # Domain 4: AI/ML Methods — Model Architecture
+    # -------------------------------------------------------------------------
+    - id: 4
+      name: "AI/ML Methods"
+      fields:
+        - key: ai_task
+          label: "AI Task / Purpose"
+          type: text
+          description: "e.g., Classification, Regression, NLP, Drug design, Image recognition"
+        - key: models
+          label: "All ML Models Used"
+          type: array
+          description: "List of all models compared"
+        - key: best_model
+          label: "Best Performing Model"
+          type: text
+          description: "e.g., RF, XGBoost, CNN, LR"
+        - key: n_models
+          label: "Number of Models Compared"
+          type: number
+
+    # -------------------------------------------------------------------------
+    # Domain 5: Model Performance & Validation
+    # -------------------------------------------------------------------------
+    - id: 5
+      name: "Model Performance & Validation"
+      fields:
+        - key: validation
+          label: "Validation Strategy"
+          type: text
+          description: "e.g., Internal, External, Cross-validation, Both"
+        - key: prospective
+          label: "Prospective Evaluation"
+          type: boolean
+        - key: auroc
+          label: "AUROC"
+          type: number
+          description: "Best model AUROC (0-1 scale)"
+        - key: accuracy
+          label: "Accuracy"
+          type: number
+          description: "Best model accuracy (0-1 scale)"
+        - key: sensitivity
+          label: "Sensitivity"
+          type: number
+          description: "Best model sensitivity (0-1 scale)"
+        - key: specificity
+          label: "Specificity"
+          type: number
+          description: "Best model specificity (0-1 scale)"
+        - key: f1
+          label: "F1 Score"
+          type: number
+          description: "Best model F1 (0-1 scale)"
+        - key: auprc
+          label: "AUPRC"
+          type: number
+          description: "Area under precision-recall curve (0-1 scale)"
+        - key: auroc_ci_lower
+          label: "AUROC CI Lower"
+          type: number
+          description: "95% CI lower bound"
+        - key: auroc_ci_upper
+          label: "AUROC CI Upper"
+          type: number
+          description: "95% CI upper bound"
+
+    # -------------------------------------------------------------------------
+    # Domain 6: Model Interpretability & Explainability
+    # -------------------------------------------------------------------------
+    - id: 6
+      name: "Interpretability & Transparency"
+      fields:
+        - key: interpretability_addressed
+          label: "Interpretability Addressed"
+          type: boolean
+        - key: xai_methods
+          label: "XAI Methods"
+          type: array
+          description: "e.g., SHAP, LIME, Feature importance, Attention maps, Grad-CAM"
+        - key: code_available
+          label: "Code Available"
+          type: boolean
+        - key: data_available
+          label: "Data Available"
+          type: boolean
+        - key: reporting_guideline
+          label: "Reporting Guideline"
+          type: text
+          description: "e.g., TRIPOD, PROBAST, CONSORT-AI, MI-CLAIM"
+
+    # -------------------------------------------------------------------------
+    # Domain 7: Equity, Representation & Bias
+    # -------------------------------------------------------------------------
+    - id: 7
+      name: "Equity & Fairness"
+      fields:
+        - key: equity_discussed
+          label: "Equity/Fairness Discussed"
+          type: boolean
+          description: "Whether the study explicitly discusses equity, bias, or fairness"
+
+    # -------------------------------------------------------------------------
+    # Domain 8: Clinical Implementation & Maturity Stage
+    # -------------------------------------------------------------------------
+    - id: 8
+      name: "Clinical Implementation & Maturity"
+      fields:
+        - key: maturity_level
+          label: "Maturity Level"
+          type: number
+          description: "1=Proof of concept, 2=Internal validation, 3=External validation, 4=Prospective, 5=CDS integration, 6=Routine clinical use"
+        - key: maturity_label
+          label: "Maturity Label"
+          type: enum
+          options:
+            - "Proof of concept"
+            - "Internal validation"
+            - "External validation"
+            - "Prospective evaluation"
+            - "CDS integration"
+            - "Routine clinical use"
+
+    # -------------------------------------------------------------------------
+    # Domain 9: AMR Determinants & Predictive Features
+    # -------------------------------------------------------------------------
+    - id: 9
+      name: "Predictors & Determinants"
+      fields: []
+      note: >
+        Predictor categories (clinical, genomic, pharmacological, etc.) were
+        captured in narrative extraction but not coded to typed JSON fields
+        in this review. Future reviews can add specific coded fields here.
+
+    # -------------------------------------------------------------------------
+    # Domain 10: Limitations & Extraction Notes
+    # -------------------------------------------------------------------------
+    - id: 10
+      name: "Quality & Limitations"
+      fields: []
+      note: >
+        Limitations, strengths, and key findings were captured in narrative
+        extraction and the summary report but not coded to typed JSON fields.
+
+  reviewers:
+    r1: { model: "haiku", name: "Reviewer 1" }
+    r2: { model: "haiku", name: "Reviewer 2" }
+    lead: { model: "sonnet", name: "Lead Reviewer" }
+  batch_size: 5
+  max_parallel: 10
+
+# -----------------------------------------------------------------------------
+# Coding Configuration (narrative -> typed JSON)
+# -----------------------------------------------------------------------------
+coding:
+  batch_char_budget: 250000
+  typed_fields:
+    numbers:
+      - study_id
+      - year
+      - sample_size
+      - study_period_start
+      - study_period_end
+      - n_models
+      - auroc
+      - accuracy
+      - sensitivity
+      - specificity
+      - f1
+      - auprc
+      - auroc_ci_lower
+      - auroc_ci_upper
+      - maturity_level
+    booleans:
+      - multicentre
+      - industry_involved
+      - prospective
+      - interpretability_addressed
+      - code_available
+      - data_available
+      - equity_discussed
+    arrays:
+      - countries_all
+      - data_types
+      - pathogens
+      - drug_classes
+      - antibiotics
+      - models
+      - xai_methods
+    enums:
+      who_region: ["AFR", "AMR", "SEAR", "EUR", "EMR", "WPR"]
+      income: ["HIC", "UMIC", "LMIC", "LIC"]
+      pathogen_gram: ["Gram-positive", "Gram-negative", "Both", "Fungal"]
+      maturity_label:
+        - "Proof of concept"
+        - "Internal validation"
+        - "External validation"
+        - "Prospective evaluation"
+        - "CDS integration"
+        - "Routine clinical use"
+
+# -----------------------------------------------------------------------------
+# Cleaning Configuration (normalisation rules)
+# -----------------------------------------------------------------------------
+cleaning:
+  noise_labels:
+    - "unknown"
+    - "nr"
+    - "not reported"
+    - "not specified"
+    - "n/a"
+    - "na"
+    - "none"
+    - "null"
+    - "other"
+    - "unspecified"
+    - "mixed"
+    - ""
+  normalisation_rules:
+    country:
+      - { pattern: "usa|united states", label: "United States" }
+      - { pattern: "uk|united kingdom|england", label: "United Kingdom" }
+      - { pattern: "south korea|republic of korea", label: "South Korea" }
+    design:
+      - { pattern: "retrospect", label: "Retrospective" }
+      - { pattern: "prospect", label: "Prospective" }
+      - { pattern: "cross.?section", label: "Cross-sectional" }
+      - { pattern: "computational|in.?silico|bioinformat", label: "Computational" }
+    validation:
+      - { pattern: "external.*internal|internal.*external|both", label: "Both" }
+      - { pattern: "external", label: "External" }
+      - { pattern: "internal|cross.?val|cv|k.?fold|bootstrap|hold.?out", label: "Internal" }
+    best_model:
+      - { pattern: "random forest", label: "RF" }
+      - { pattern: "logistic regression", label: "LR" }
+      - { pattern: "support vector", label: "SVM" }
+      - { pattern: "gradient boost|xgboost|xgb", label: "XGBoost" }
+      - { pattern: "decision tree", label: "DT" }
+      - { pattern: "naive bayes", label: "NB" }
+      - { pattern: "k.?nearest", label: "kNN" }
+      - { pattern: "convolutional neural|cnn", label: "CNN" }
+      - { pattern: "recurrent neural|rnn|lstm|gru", label: "RNN" }
+      - { pattern: "deep neural|dnn|mlp", label: "DNN" }
+      - { pattern: "neural network|ann", label: "NN" }
+    resistance_type:
+      - { pattern: "mrsa|methicillin", label: "MRSA" }
+      - { pattern: "cre|carbapenem", label: "CRE" }
+      - { pattern: "esbl", label: "ESBL" }
+      - { pattern: "vre|vancomycin", label: "VRE" }
+      - { pattern: "mdr|multi.?drug", label: "MDR" }
+      - { pattern: "xdr|extensive", label: "XDR" }
+      - { pattern: "binary|r/s|susceptib", label: "Binary R/S" }
+      - { pattern: "mic|minimum inhibitory", label: "MIC" }
+
+# -----------------------------------------------------------------------------
+# Dashboard Configuration
+# -----------------------------------------------------------------------------
+dashboard:
+  repo: "olatechie/amr-ai-dashboard"
+  base_path: "/amr-ai-dashboard"
+  pages:
+    - id: overview
+      label: "Overview"
+      description: "Hero stats, PRISMA flow, key findings"
+    - id: geographic
+      label: "Geographic"
+      description: "Country map, WHO region, income distribution"
+    - id: ai-landscape
+      label: "AI Landscape"
+      description: "AI task types, model families, data types"
+    - id: pathogens
+      label: "Pathogens"
+      description: "Pathogen distribution, drug classes, resistance types"
+    - id: performance
+      label: "Performance"
+      description: "AUROC scatter, maturity funnel, top studies"
+    - id: trends
+      label: "Trends"
+      description: "Publication year bars, cumulative area chart"
+    - id: explorer
+      label: "Study Explorer"
+      description: "Searchable/sortable table of all studies"
+    - id: about
+      label: "About"
+      description: "Methodology, citation, links"
+
+# -----------------------------------------------------------------------------
+# Paths
+# -----------------------------------------------------------------------------
+paths:
+  pdfs: "./included_studies/"
+  extractions: "./extractions/"
+  output: "./output/"
+  dashboard: "./dashboard/"
