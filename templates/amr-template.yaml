@@ -1,0 +1,153 @@
+project:
+  title: "Application of Artificial Intelligence in Antimicrobial Resistance Research: A Scoping Review"
+  short_title: "AMR/AI Scoping Review"
+  authors:
+    - "Ja'afar IK"
+    - "Shantikumar S"
+    - "Uthman OA"
+  framework: "Arksey & O'Malley 2005"
+  reporting: "PRISMA-ScR"
+
+scope:
+  topic: "Application of artificial intelligence and machine learning in antimicrobial resistance research"
+  population: "Studies using AI/ML methods applied to AMR"
+  concept: "Any AI/ML application in AMR (prediction, diagnosis, surveillance, drug discovery, etc.)"
+  context: "Any clinical, laboratory, or computational setting"
+  inclusion_criteria:
+    - "Original research using AI/ML methods"
+    - "Focused on antimicrobial resistance (bacterial)"
+    - "Published in English"
+  exclusion_criteria:
+    - { id: 1, criterion: "Not original research (review, editorial, commentary)" }
+    - { id: 2, criterion: "Not bacterial AMR (viral resistance, cancer drug resistance)" }
+    - { id: 3, criterion: "Synthetic data only with no clinical relevance" }
+    - { id: 4, criterion: "Wrong PDF or missing file" }
+    - { id: 5, criterion: "No AI/ML method used" }
+    - { id: 6, criterion: "Retracted publication" }
+
+extraction:
+  n_domains: 10
+  domains:
+    - id: 1
+      name: "Study Identification"
+      fields:
+        - { key: "title", label: "Title", type: "text" }
+        - { key: "first_author", label: "First Author", type: "text" }
+        - { key: "year", label: "Publication Year", type: "number" }
+        - { key: "journal", label: "Journal", type: "text" }
+        - { key: "doi", label: "DOI", type: "text" }
+        - { key: "country", label: "Country", type: "text" }
+        - { key: "who_region", label: "WHO Region", type: "enum", options: ["AFR","AMR","SEAR","EUR","EMR","WPR"] }
+        - { key: "income_classification", label: "Income Classification", type: "enum", options: ["HIC","UMIC","LMIC","LIC"] }
+        - { key: "study_design", label: "Study Design", type: "text" }
+        - { key: "setting", label: "Setting", type: "text" }
+        - { key: "sample_size", label: "Sample Size", type: "text" }
+        - { key: "study_period", label: "Study Period", type: "text" }
+        - { key: "funding", label: "Funding", type: "text" }
+
+    - id: 2
+      name: "Population & Data"
+      fields:
+        - { key: "population", label: "Population Description", type: "text" }
+        - { key: "data_source", label: "Data Source", type: "text" }
+        - { key: "data_types", label: "Data Types", type: "array" }
+        - { key: "specimen_type", label: "Specimen Type", type: "text" }
+        - { key: "missing_data", label: "Missing Data Handling", type: "text" }
+
+    - id: 3
+      name: "AMR Outcomes"
+      fields:
+        - { key: "primary_amr_outcome", label: "Primary AMR Outcome", type: "text" }
+        - { key: "pathogen", label: "Target Pathogen(s)", type: "array" }
+        - { key: "pathogen_classification", label: "Gram +/-", type: "text" }
+        - { key: "drug_classes", label: "Drug Classes", type: "array" }
+        - { key: "specific_antibiotics", label: "Specific Antibiotics", type: "array" }
+        - { key: "resistance_phenotype", label: "Resistance Phenotype", type: "text" }
+        - { key: "amr_definition", label: "AMR Definition", type: "text" }
+        - { key: "ast_method", label: "AST Method", type: "text" }
+        - { key: "clinical_outcomes", label: "Clinical Outcomes", type: "text" }
+        - { key: "infection_type", label: "Infection Type", type: "text" }
+
+    - id: 4
+      name: "AI/ML Methods"
+      fields:
+        - { key: "ai_task_type", label: "AI Task Type", type: "text" }
+        - { key: "all_models", label: "All ML Models", type: "array" }
+        - { key: "best_model", label: "Best Model", type: "text" }
+        - { key: "feature_engineering", label: "Feature Engineering", type: "text" }
+        - { key: "feature_selection", label: "Feature Selection", type: "text" }
+        - { key: "n_features", label: "Number of Features", type: "number" }
+        - { key: "top_features", label: "Top Features", type: "text" }
+        - { key: "class_imbalance", label: "Class Imbalance Handling", type: "text" }
+        - { key: "hyperparameter", label: "Hyperparameter Tuning", type: "text" }
+        - { key: "software", label: "Software/Language", type: "text" }
+
+    - id: 5
+      name: "Validation & Performance"
+      fields:
+        - { key: "validation_strategy", label: "Validation Strategy", type: "text" }
+        - { key: "train_test_split", label: "Train/Test Split", type: "text" }
+        - { key: "cv_folds", label: "CV Folds", type: "text" }
+        - { key: "external_validation", label: "External Validation", type: "text" }
+        - { key: "auroc", label: "AUROC", type: "number" }
+        - { key: "accuracy", label: "Accuracy", type: "text" }
+        - { key: "sensitivity", label: "Sensitivity", type: "text" }
+        - { key: "specificity", label: "Specificity", type: "text" }
+        - { key: "precision", label: "Precision/PPV", type: "text" }
+        - { key: "f1_score", label: "F1 Score", type: "text" }
+        - { key: "calibration", label: "Calibration", type: "text" }
+        - { key: "baseline_comparison", label: "Baseline Comparison", type: "text" }
+
+    - id: 6
+      name: "Interpretability & Transparency"
+      fields:
+        - { key: "interpretability", label: "Interpretability Addressed", type: "boolean" }
+        - { key: "xai_methods", label: "XAI Methods", type: "array" }
+        - { key: "code_available", label: "Code Available", type: "boolean" }
+        - { key: "data_available", label: "Data Available", type: "boolean" }
+        - { key: "reporting_guideline", label: "Reporting Guideline", type: "text" }
+
+    - id: 7
+      name: "Equity & Fairness"
+      fields:
+        - { key: "equity_discussed", label: "Equity Discussed", type: "boolean" }
+        - { key: "bias_assessment", label: "Bias Assessment", type: "text" }
+        - { key: "subgroup_analysis", label: "Subgroup Analysis", type: "text" }
+        - { key: "generalisability", label: "Generalisability", type: "text" }
+
+    - id: 8
+      name: "Clinical Implementation"
+      fields:
+        - { key: "maturity_level", label: "Maturity Level", type: "text" }
+        - { key: "integration_point", label: "Integration Point", type: "text" }
+        - { key: "end_user", label: "End User", type: "text" }
+        - { key: "clinical_impact", label: "Clinical Impact", type: "text" }
+        - { key: "barriers", label: "Barriers", type: "text" }
+        - { key: "stewardship_impact", label: "Stewardship Impact", type: "text" }
+        - { key: "future_directions", label: "Future Directions", type: "text" }
+
+    - id: 9
+      name: "Predictors & Features"
+      fields:
+        - { key: "predictors_clinical", label: "Clinical Predictors", type: "text" }
+        - { key: "predictors_genomic", label: "Genomic Predictors", type: "text" }
+        - { key: "novel_predictors", label: "Novel Predictors", type: "text" }
+
+    - id: 10
+      name: "Quality & Limitations"
+      fields:
+        - { key: "limitations", label: "Limitations", type: "text" }
+        - { key: "strengths", label: "Strengths", type: "text" }
+        - { key: "key_findings", label: "Key Findings", type: "text" }
+
+  reviewers:
+    r1: { model: "haiku", name: "Reviewer 1" }
+    r2: { model: "haiku", name: "Reviewer 2" }
+    lead: { model: "sonnet", name: "Lead Reviewer" }
+  batch_size: 5
+  max_parallel: 10
+
+paths:
+  pdfs: "./included_studies/"
+  extractions: "./extractions/"
+  output: "./output/"

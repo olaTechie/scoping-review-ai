@@ -1,0 +1,39 @@
+project:
+  title: ""
+  short_title: ""
+  authors: []
+  framework: "Arksey & O'Malley 2005"
+  reporting: "PRISMA-ScR"
+
+scope:
+  topic: ""
+  population: ""
+  concept: ""
+  context: ""
+  inclusion_criteria: []
+  exclusion_criteria:
+    - { id: 1, criterion: "Not original research" }
+    - { id: 2, criterion: "Wrong population/condition" }
+    - { id: 3, criterion: "Synthetic data only" }
+    - { id: 4, criterion: "Wrong PDF / missing file" }
+
+extraction:
+  n_domains: 6
+  domains:
+    - { id: 1, name: "Study Identification", fields: [] }
+    - { id: 2, name: "Population & Setting", fields: [] }
+    - { id: 3, name: "Intervention", fields: [] }
+    - { id: 4, name: "Comparator", fields: [] }
+    - { id: 5, name: "Outcomes", fields: [] }
+    - { id: 6, name: "Quality & Limitations", fields: [] }
+  reviewers:
+    r1: { model: "haiku", name: "Reviewer 1" }
+    r2: { model: "haiku", name: "Reviewer 2" }
+    lead: { model: "sonnet", name: "Lead Reviewer" }
+  batch_size: 5
+  max_parallel: 10
+
+paths:
+  pdfs: "./included_studies/"
+  extractions: "./extractions/"
+  output: "./output/"
